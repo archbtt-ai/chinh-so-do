@@ -1,0 +1,48 @@
+{
+ "name": "Chỉnh sơ đồ quy hoạch",
+ "short_name": "Sơ đồ QH",
+ "id": "/chinh-so-do",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#e5e7eb",
+ "theme_color": "#1f2937",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/x-csd": [
+     ".csd"
+    ],
+    "image/svg+xml": [
+     ".svg"
+    ],
+    "application/dxf": [
+     ".dxf"
+    ],
+    "application/geo+json": [
+     ".geojson"
+    ],
+    "application/vnd.google-earth.kml+xml": [
+     ".kml"
+    ]
+   }
+  }
+ ]
+}
