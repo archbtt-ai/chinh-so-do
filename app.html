@@ -167,6 +167,7 @@ details.bx>summary{margin:6px 0}
 @media (pointer:coarse),(max-width:899px){#lenh{display:none!important}#toast{bottom:auto;top:56px;max-width:88vw}#top button,#top select{min-height:34px}}
 @media (max-width:899px) and (pointer:coarse){#nut button{padding:9px 9px;min-width:34px}#nut{gap:1px}}
 @media (max-width:599px){#pnl,#pnl.rong{left:6px;right:6px;width:auto;top:auto;bottom:58px;max-height:54%}#tinh{left:6px!important;right:6px;width:auto;top:auto!important;bottom:58px;max-height:46%}#tinh .td input,#tinh .td select{height:30px}}
+#dpi{width:62px;background:#374151;color:#fff;border:1px solid #4b5563;border-radius:6px;padding:4px 6px}#locS.on{background:#2563eb}#sPhim a.b{color:#15803d;font-weight:600;margin-left:5px}#sPhim a.m{color:#9ca3af;margin-left:5px}
 #cm{position:absolute;display:none;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px;box-shadow:0 6px 20px #0004;z-index:8;min-width:170px}
 #cm button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 9px;border-radius:5px;cursor:pointer;font-size:12.5px}
 #cm button:hover{background:#e0e7ff}
@@ -219,7 +220,9 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <button id="bRedo" title="Làm lại (Ctrl+Y)">↷</button>
     <span id="gd" title="Đổi định dạng toàn hình"><button data-g="">Màu đẹp</button><button data-g="tt16">TT16</button><button data-g="tay">Vẽ tay</button></span>
     <span class="sp"></span>
-    <label style="font-size:12px"><input type="checkbox" id="snap" checked> Bắt dính</label>
+    <select id="locS" title="Chỉ chọn loại hình này (lệnh FI)"></select>
+    <select id="drS" title="Thứ tự vẽ (DR)"><option value="">Thứ tự…</option><option value="F">Lên trên cùng (Ctrl+Shift+])</option><option value="B">Xuống dưới cùng (Ctrl+Shift+[)</option><option value="A">Lên trên hình mốc…</option><option value="U">Xuống dưới hình mốc…</option><option value="HB">Hatch về sau (HB)</option><option value="RB">Vùng, hatch về sau (RB)</option><option value="TF">Chữ, kích thước lên trước (TF)</option><option value="L">Trả về theo lớp</option></select>
+    <label style="font-size:12px"><input type="checkbox" id="snap" checked> Bắt điểm</label><button id="bOs" title="Cài bắt điểm, bắt trục, chọn (OS)">⚙</button>
     <label style="font-size:12px" title="Ngón tay chỉ kéo bản vẽ, bút mới vẽ"><input type="checkbox" id="butOnly"> Chỉ bút vẽ</label>
     <button id="bTinh" title="Bảng thuộc tính kiểu CAD (PR hoặc Ctrl+1)">▤ Thuộc tính</button>
     <button id="bMau" title="Đồng bộ bộ màu cho sơ đồ đã vẽ">🎨 Đồng bộ màu</button>
@@ -228,7 +231,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <button id="bDep" title="Tự làm đẹp sơ đồ">✨ Làm đẹp</button>
     <button id="bFit" title="Ctrl+0">Vừa khung</button>
     <select id="khoG" title="Khổ giấy khi xuất PNG, PDF, SVG"></select>
-    <select id="dpi"><option value="300">300 dpi</option><option value="400" selected>400 dpi</option><option value="600">600 dpi</option></select>
+    <input id="dpi" type="number" min="50" max="600" step="10" value="400" list="dsDpi" title="Độ nét ảnh xuất, 50 đến 600 dpi"><datalist id="dsDpi"><option value="50"><option value="72"><option value="96"><option value="150"><option value="200"><option value="300"><option value="400"><option value="600"></datalist><span style="font-size:12px;margin-left:-3px">dpi</span>
     <select id="xuat" title="Xuất hình"><option value="">Xuất…</option><option value="bPlot">Khổ giấy, tỷ lệ in…</option><option value="bPng">Ảnh PNG</option><option value="bPdf">In, PDF</option><option value="bSvg">SVG</option><option value="bDxf">DXF</option><option value="bTai">Tệp .csd (chép sang máy khác)</option></select>
     <span style="display:none"><button id="bPng"></button><button id="bPlot"></button><button id="bSvg"></button><button id="bPdf"></button><button id="bDxf"></button><button id="bTai"></button></span>
     <button id="bCai" style="display:none" class="ch">Cài app</button>
@@ -260,6 +263,8 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
 <script src="hatch.js"></script>
 <script src="kho-giay.js"></script>
 <script src="thuoc-tinh.js"></script>
+<script src="chon.js"></script>
+<script src="bat-diem.js"></script>
 <script src="dien-thoai.js"></script>
 <script src="app.js"></script>
 </body>
