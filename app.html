@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;font:13px/1.4 "Segoe UI",Arial,sans-serif;color:#
 #app{display:grid;grid-template:44px 1fr 26px/46px 1fr 330px;height:100%}
 #top{grid-column:1/4;display:flex;align-items:center;gap:6px;padding:0 10px;background:#1f2937;color:#fff}
 #top b{margin-right:6px;font-weight:600}
-#top{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#top{overflow:hidden;white-space:nowrap}
 #top>*{flex:none}
 #top .sp{flex:1 0 4px}
 #top select{max-width:190px}
@@ -104,7 +104,7 @@ details summary{cursor:pointer;font-weight:600;font-size:12px;color:#374151;marg
 #nut button.on{background:#2563eb}
 #bPan{display:none}
 @media (pointer:coarse){#nut{display:flex}#tools button{height:42px}#tools button svg{width:23px;height:23px}.bt button,.mini,.ic{padding:6px 10px}input[type=number],input[type=text],select{padding:6px}.li{padding:5px 2px}}
-@media (max-width:899px){#app{grid-template-columns:46px 1fr;grid-template-rows:46px 1fr 22px}#top,#stat{grid-column:1/3}#top{overflow-x:auto;white-space:nowrap}#top>*{flex:none}#top .sp{flex:1 0 4px}#pan{position:fixed;top:46px;right:0;bottom:0;width:min(330px,88vw);transform:translateX(102%);transition:transform .18s;z-index:10;box-shadow:-4px 0 18px #0003}#pan.mo{transform:none}#bPan{display:inline-block}#stat{font-size:11px;gap:10px;overflow:hidden;white-space:nowrap}#sTool,#sPos{display:none}}
+@media (max-width:899px){#app{grid-template-columns:46px 1fr;grid-template-rows:46px 1fr 22px}#top,#stat{grid-column:1/3}#top{overflow:hidden;white-space:nowrap}#top>*{flex:none}#top .sp{flex:1 0 4px}#pan{position:fixed;top:46px;right:0;bottom:0;width:min(330px,88vw);transform:translateX(102%);transition:transform .18s;z-index:10;box-shadow:-4px 0 18px #0003}#pan.mo{transform:none}#bPan{display:inline-block}#stat{font-size:11px;gap:10px;overflow:hidden;white-space:nowrap}#sTool,#sPos{display:none}}
 #tools{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 #noi{position:absolute;display:none;gap:3px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:4px 6px;box-shadow:0 4px 14px #0003;z-index:4}
 #noi i{width:1px;height:18px;background:#d1d5db;margin:0 3px}
@@ -168,6 +168,10 @@ details.bx>summary{margin:6px 0}
 @media (max-width:899px) and (pointer:coarse){#nut button{padding:9px 9px;min-width:34px}#nut{gap:1px}}
 @media (max-width:599px){#pnl,#pnl.rong{left:6px;right:6px;width:auto;top:auto;bottom:58px;max-height:54%}#tinh{left:6px!important;right:6px;width:auto;top:auto!important;bottom:58px;max-height:46%}#tinh .td input,#tinh .td select{height:30px}}
 #dpi{width:62px;background:#374151;color:#fff;border:1px solid #4b5563;border-radius:6px;padding:4px 6px}#locS.on{background:#2563eb}#sPhim a.b{color:#15803d;font-weight:600;margin-left:5px}#sPhim a.m{color:#9ca3af;margin-left:5px}
+@media (max-width:599px){#bPan .cd{display:none}#top #doc{max-width:170px}}
+#locS,#drS,#khoG{max-width:132px!important}#topM{position:fixed;display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;width:min(340px,94vw);max-height:80vh;overflow:auto;background:#1f2937;color:#fff;border:1px solid #4b5563;border-radius:10px;padding:10px;z-index:25;box-shadow:0 10px 30px #0006}#topM>*{min-width:0;max-width:none!important;width:100%}#topM #gd{grid-column:1/-1;display:flex}#topM #gd button{flex:1}#topM button,#topM select{background:#374151;color:#fff;border:1px solid #4b5563;border-radius:6px;padding:7px 9px;text-align:left;cursor:pointer}#topM #bTinh.on,#topM #gd button.on{background:#2563eb}#topM label{display:flex;align-items:center;gap:6px;padding:4px 2px}#topM b{grid-column:1/-1}
+.mn{position:fixed;z-index:40;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px;box-shadow:0 8px 26px #0005;min-width:186px;max-height:calc(100vh - 8px);overflow:auto;font-size:12.5px}.mn button{display:flex;gap:18px;width:100%;border:0;background:none;padding:5px 9px;border-radius:5px;cursor:pointer;font-size:12.5px;text-align:left;color:#111827}.mn button span{flex:1;white-space:nowrap}.mn button i{font-style:normal;color:#9ca3af;font-size:11.5px}.mn button:hover,.mn button.on{background:#e0e7ff}.mn button:disabled{color:#b6bcc6;background:none;cursor:default}.mn hr{border:0;border-top:1px solid #e5e7eb;margin:4px 6px}@media (pointer:coarse){.mn button{padding:10px 11px;font-size:14px}}
+#svg .hit{stroke-width:var(--pb,6px)}#svg.mep [data-id]:has(>.hit) *{pointer-events:none}#svg.mep [data-id]>.hit{pointer-events:stroke!important}
 #cm{position:absolute;display:none;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:4px;box-shadow:0 6px 20px #0004;z-index:8;min-width:170px}
 #cm button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 9px;border-radius:5px;cursor:pointer;font-size:12.5px}
 #cm button:hover{background:#e0e7ff}
@@ -222,7 +226,8 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <span class="sp"></span>
     <select id="locS" title="Chỉ chọn loại hình này (lệnh FI)"></select>
     <select id="drS" title="Thứ tự vẽ (DR)"><option value="">Thứ tự…</option><option value="F">Lên trên cùng (Ctrl+Shift+])</option><option value="B">Xuống dưới cùng (Ctrl+Shift+[)</option><option value="A">Lên trên hình mốc…</option><option value="U">Xuống dưới hình mốc…</option><option value="HB">Hatch về sau (HB)</option><option value="RB">Vùng, hatch về sau (RB)</option><option value="TF">Chữ, kích thước lên trước (TF)</option><option value="L">Trả về theo lớp</option></select>
-    <label style="font-size:12px"><input type="checkbox" id="snap" checked> Bắt điểm</label><button id="bOs" title="Cài bắt điểm, bắt trục, chọn (OS)">⚙</button>
+    <label style="font-size:12px"><input type="checkbox" id="snap" checked> Bắt điểm</label>
+    <button id="bOs" title="Cài bắt điểm, bắt trục, chọn (OS)">⚙</button>
     <label style="font-size:12px" title="Ngón tay chỉ kéo bản vẽ, bút mới vẽ"><input type="checkbox" id="butOnly"> Chỉ bút vẽ</label>
     <button id="bTinh" title="Bảng thuộc tính kiểu CAD (PR hoặc Ctrl+1)">▤ Thuộc tính</button>
     <button id="bMau" title="Đồng bộ bộ màu cho sơ đồ đã vẽ">🎨 Đồng bộ màu</button>
@@ -231,11 +236,12 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <button id="bDep" title="Tự làm đẹp sơ đồ">✨ Làm đẹp</button>
     <button id="bFit" title="Ctrl+0">Vừa khung</button>
     <select id="khoG" title="Khổ giấy khi xuất PNG, PDF, SVG"></select>
-    <input id="dpi" type="number" min="50" max="600" step="10" value="400" list="dsDpi" title="Độ nét ảnh xuất, 50 đến 600 dpi"><datalist id="dsDpi"><option value="50"><option value="72"><option value="96"><option value="150"><option value="200"><option value="300"><option value="400"><option value="600"></datalist><span style="font-size:12px;margin-left:-3px">dpi</span>
+    <label style="font-size:12px"><input id="dpi" type="number" min="50" max="600" step="10" value="400" list="dsDpi" title="Độ nét ảnh xuất, 50 đến 600 dpi"><datalist id="dsDpi"><option value="50"><option value="72"><option value="96"><option value="150"><option value="200"><option value="300"><option value="400"><option value="600"></datalist> dpi</label>
     <select id="xuat" title="Xuất hình"><option value="">Xuất…</option><option value="bPlot">Khổ giấy, tỷ lệ in…</option><option value="bPng">Ảnh PNG</option><option value="bPdf">In, PDF</option><option value="bSvg">SVG</option><option value="bDxf">DXF</option><option value="bTai">Tệp .csd (chép sang máy khác)</option></select>
     <span style="display:none"><button id="bPng"></button><button id="bPlot"></button><button id="bSvg"></button><button id="bPdf"></button><button id="bDxf"></button><button id="bTai"></button></span>
     <button id="bCai" style="display:none" class="ch">Cài app</button>
-    <button id="bPan">☰ Định dạng</button>
+    <button id="bThem" style="display:none" title="Các mục khác">⋯</button>
+    <button id="bPan" title="Bảng định dạng">☰<span class="cd"> Định dạng</span></button>
     <input type="file" id="fi" multiple accept=".csd,.json,.geojson,.svg,.dxf,.kml,.png,.jpg,.jpeg,.webp" style="display:none">
   </div>
   <div id="tools"></div>
@@ -243,6 +249,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
   <div id="pan"><div id="tabs"></div><div id="body"></div></div>
   <div id="stat"><span id="sPhim"></span><span id="sTool"></span><span id="sSel"></span><span id="sPos"></span><span style="flex:1"></span><span id="sErr"></span><span id="sv"></span><span id="sDirty"></span></div>
 </div>
+<div id="topM"></div>
 <div id="hop"></div>
 <div id="toast"></div>
 <script src="kieu.js"></script>
@@ -265,6 +272,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
 <script src="thuoc-tinh.js"></script>
 <script src="chon.js"></script>
 <script src="bat-diem.js"></script>
+<script src="menu.js"></script>
 <script src="dien-thoai.js"></script>
 <script src="app.js"></script>
 </body>
