@@ -13,7 +13,8 @@ const AR2 = {
   g6: ['Tam giác rời', (l, w, f, c, n) => bt([[l * 1.15, 0], [.32 * l, .7 * w], [.32 * l, -.7 * w]], c, R(n * .6))]
 };
 for (const k of ['g6', 'g5', 'g4', 'g3', 'g2', 'g1']) { const c = { [k]: AR2[k] }; for (const x of Object.keys(AR)) { c[x] = AR[x] } for (const x of Object.keys(AR)) delete AR[x]; Object.assign(AR, c) }
-const AR_GON = ['g1', 'g2', 'g3', 'g4', 'g6', 'khoi', 'tron', 'tronr', 'bia', 'g5'];
+AR.rong = ['Mũi nở', (l, w, f) => pg([[0, w], [l, 0], [0, -w]], f)];
+const AR_GON = ['rong', 'g1', 'g2', 'g3', 'g4', 'g6', 'khoi', 'tron', 'tronr', 'bia', 'g5'];
 
 /* ---------- đi dọc đường ---------- */
 function tichLuy(P) { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return L }
@@ -23,7 +24,7 @@ const huongTB = (P, L, s, e) => { const a = taiDo(P, L, Math.max(0, s - e)), b =
 
 /* ---------- mũi tên dải: thân và đầu là MỘT mảng nên bán trong suốt không bị chồng đậm ---------- */
 const DAI = [['lien', 'Dải liền'], ['thuon', 'Đuôi thuôn'], ['phinh', 'Phình giữa'], ['mo', 'Đuôi mờ dần'], ['vien', 'Viền rỗng'], ['viendut', 'Viền đứt'], ['soc', 'Sọc ngang'], ['vv', 'Chuỗi chữ V'], ['doi', 'Hai ray'], ['cham', 'Chấm lớn dần'], ['loi', 'Lõi trắng đứt']];
-const DAU = [['tg', 'Tam giác'], ['cong', 'Cánh cong'], ['rong', 'Cánh rộng'], ['tron', 'Tròn'], ['khong', 'Không đầu']];
+const DAU = [['tg', 'Tam giác'], ['cong', 'Cánh cong'], ['rong', 'Mũi nở'], ['tron', 'Tròn'], ['khong', 'Không đầu']];
 function daiPath(P, w, D, wf) {
   const L = tichLuy(P), T = L[L.length - 1], dau = D.dau || 'tg', co = dau !== 'khong' && dau !== 'tron', hw = (D.hw ?? (dau === 'rong' ? 2.9 : 2.1)) * w / 2; let hl = co ? (D.he ?? (dau === 'rong' ? 1.35 : 1.25)) * w : 0; hl = Math.min(hl, T * (D.hai ? .42 : .7)); const s0 = D.hai && co ? hl : 0, s1 = T - (co ? hl : 0), B = doan(P, L, s0, s1, Math.max(1.2, w * .12)), n = B.length, A = [], C = [];
   for (let i = 0; i < n; i++) { const p = B[i], th = huongTB(P, L, s0 + (s1 - s0) * i / (n - 1), w * .3), h = w / 2 * wf(i / (n - 1)); A.push([p[0] - Math.sin(th) * h, p[1] + Math.cos(th) * h]); C.push([p[0] + Math.sin(th) * h, p[1] - Math.cos(th) * h]) }

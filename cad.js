@@ -13,7 +13,7 @@ Object.assign(AR, {
 const AR_DOI = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'], laDoi = k => AR_DOI.includes(k);
 
 /* ---------- đồng bộ đầu mũi tên ---------- */
-let am = null; const amMac = () => Object.assign({ pv: 've', net: 1, roi: 1, truc: 0, k: 'khoi', auto: 0, hl: 5, hw: 2.5, l: R(13 * kDoc()), w: R(6.5 * kDoc()), mau: '', kc: R(6 * kDoc()), dk: 'vay', dhe: 1.15, dhw: 1.9, pn: 0 }, LS('csd-mui') || {});
+let am = null; const amMac = () => Object.assign({ pv: 've', net: 1, roi: 1, truc: 0, k: 'rong', auto: 1, hl: 4.2, hw: 3.6, l: R(13 * kDoc()), w: R(6.5 * kDoc()), mau: '', kc: R(6 * kDoc()), dk: 'rong', dhe: 1.35, dhw: 2.9, pn: 0 }, LS('csd-mui') || {});
 const coDau = (S, a) => S[a] && S[a].k && S[a].k !== 'none';
 function amDs() { const ds = am.pv === 'chon' ? sel.map(i => idx[i]).filter(Boolean) : doc.objects.filter(o => am.pv === 'het' ? !o.an : /^n\d+$/.test(o.id) && usable(o)); return ds.filter(o => (am.roi && o.t === 'arrow') || (o.t === 'path' && ((am.net && !o.subs[0].c && !(styleOf(o).dai || {}).k && (coDau(styleOf(o), 'a0') || coDau(styleOf(o), 'a1'))) || (am.truc && (((styleOf(o).dai || {}).k && !o.subs[0].c) || coVung(o)))))) }
 function amTra() { if (!am || !am.goc) return; if (ses !== am.ses) { am.goc = null; return } for (const [i, b] of Object.entries(am.goc)) { const o = JSON.parse(b), k = doc.objects.findIndex(x => x.id === i); if (k >= 0) { doc.objects[k] = o; idx[i] = o } } }
