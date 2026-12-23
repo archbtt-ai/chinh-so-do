@@ -234,11 +234,12 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <button id="bMui" title="Đưa mọi đầu mũi tên về một định dạng; mũi tên đường đôi">➤ Mũi tên</button>
     <button id="bChu" title="Đồng bộ phông, cỡ, màu, kiểu chữ theo vai; chữ bám tuyến, vùng">🔤 Đồng bộ chữ</button>
     <button id="bDep" title="Tự làm đẹp sơ đồ">✨ Làm đẹp</button>
+    <button id="bHoSo" title="Cập nhật nền GIS, bộ kiểu JSON, nhiều cảnh, góp ý chủ trì (CANH)">📁 Bộ hồ sơ</button>
     <button id="bFit" title="Ctrl+0">Vừa khung</button>
     <select id="khoG" title="Khổ giấy khi xuất PNG, PDF, SVG"></select>
     <label style="font-size:12px"><input id="dpi" type="number" min="50" max="600" step="10" value="400" list="dsDpi" title="Độ nét ảnh xuất, 50 đến 600 dpi"><datalist id="dsDpi"><option value="50"><option value="72"><option value="96"><option value="150"><option value="200"><option value="300"><option value="400"><option value="600"></datalist> dpi</label>
-    <select id="xuat" title="Xuất hình"><option value="">Xuất…</option><option value="bPlot">Khổ giấy, tỷ lệ in…</option><option value="bPng">Ảnh PNG</option><option value="bPdf">In, PDF</option><option value="bSvg">SVG</option><option value="bDxf">DXF</option><option value="bTai">Tệp .csd (chép sang máy khác)</option></select>
-    <span style="display:none"><button id="bPng"></button><button id="bPlot"></button><button id="bSvg"></button><button id="bPdf"></button><button id="bDxf"></button><button id="bTai"></button></span>
+    <select id="xuat" title="Xuất hình"><option value="">Xuất…</option><option value="bPlot">Khổ giấy, tỷ lệ in…</option><option value="bPng">Ảnh PNG</option><option value="bPdf">In, PDF</option><option value="bSvg">SVG</option><option value="bDxf">DXF</option><option value="bTai">Tệp .csd (chép sang máy khác)</option><option value="bXemHtml">HTML xem offline</option><option value="bGisUp">Cập nhật nền GIS…</option></select>
+    <span style="display:none"><button id="bPng"></button><button id="bPlot"></button><button id="bSvg"></button><button id="bPdf"></button><button id="bDxf"></button><button id="bTai"></button><button id="bXemHtml"></button><button id="bGisUp"></button></span>
     <button id="bCai" style="display:none" class="ch">Cài app</button>
     <button id="bThem" style="display:none" title="Các mục khác">⋯</button>
     <button id="bPan" title="Bảng định dạng">☰<span class="cd"> Định dạng</span></button>
@@ -277,6 +278,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
 <script src="bat-diem.js"></script>
 <script src="menu.js"></script>
 <script src="dien-thoai.js"></script>
+<script src="bo-ho-so.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
