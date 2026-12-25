@@ -106,6 +106,7 @@ details summary{cursor:pointer;font-weight:600;font-size:12px;color:#374151;marg
 @media (pointer:coarse){#nut{display:flex}#tools button{height:42px}#tools button svg{width:23px;height:23px}.bt button,.mini,.ic{padding:6px 10px}input[type=number],input[type=text],select{padding:6px}.li{padding:5px 2px}}
 @media (max-width:899px){#app{grid-template-columns:46px 1fr;grid-template-rows:46px 1fr 22px}#top,#stat{grid-column:1/3}#top{overflow:hidden;white-space:nowrap}#top>*{flex:none}#top .sp{flex:1 0 4px}#pan{position:fixed;top:46px;right:0;bottom:0;width:min(330px,88vw);transform:translateX(102%);transition:transform .18s;z-index:10;box-shadow:-4px 0 18px #0003}#pan.mo{transform:none}#bPan{display:inline-block}#stat{font-size:11px;gap:10px;overflow:hidden;white-space:nowrap}#sTool,#sPos{display:none}}
 #tools{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#khBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#fffbeb;border:1px solid #f59e0b;border-radius:9px;padding:6px 10px;box-shadow:0 4px 14px #0003;z-index:5;max-width:calc(100% - 16px)}#khBar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#khBar .ch{background:#2563eb;border-color:#2563eb;color:#fff}
 #noi{position:absolute;display:none;gap:3px;align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:4px 6px;box-shadow:0 4px 14px #0003;z-index:4}
 #noi i{width:1px;height:18px;background:#d1d5db;margin:0 3px}
 #noi button{border:0;background:#f3f4f6;border-radius:5px;padding:3px 8px;cursor:pointer;font-size:12px}
@@ -208,6 +209,24 @@ details.bx>summary{margin:6px 0}
 .pht button.on{border-color:#2563eb;background:#eff6ff}
 .pht b{display:block;font-weight:400;font-size:17px;line-height:1.35;white-space:nowrap}
 .pht small{color:#9ca3af;font-size:10px}
+#tools #bCc,#toolM{display:none}
+/* điện thoại (cảm ứng, màn hình nhỏ): máy tính, tablet không dính các dòng này */
+@media (pointer:coarse) and (max-width:599px),(pointer:coarse) and (max-height:499px){#bUndo,#bRedo{display:none!important}#tools button:not(.chinh):not(.on):not(#bCc),#tools hr{display:none}#tools #bCc{display:grid;font-size:20px;line-height:1}#toolM.mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;position:fixed;left:6px;right:6px;top:94px;max-height:62vh;overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px;box-shadow:0 8px 30px #0005;z-index:9}#toolM button{border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:7px 3px;min-height:62px;font-size:11.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px}#toolM svg{width:22px;height:22px;fill:none;stroke:#374151;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#noi{left:6px!important;right:6px;top:auto!important;bottom:60px;max-width:none}body.colm #noi{display:none!important}#stat>span{flex:none}#stat #sPhim{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}#sv,#sDirty,.andt{display:none}#sErr{padding:0 4px}.hn{flex-wrap:wrap}.hn button{flex:1 1 auto;white-space:nowrap;padding:9px 12px}}
+@media (pointer:coarse) and (max-width:599px){#app{grid-template-columns:1fr;grid-template-rows:46px 46px 1fr 24px}#top,#stat,#tools,#cv{grid-column:1}#tools{flex-direction:row;justify-content:space-around;align-items:center;border-right:0;border-bottom:1px solid #d1d5db;padding:0 6px;overflow:hidden}#tools button{width:44px;height:40px}}
+@media (pointer:coarse) and (max-height:499px){#toolM.mo{left:52px;top:50px}}
+#gonT,#gonM,#tools .g{display:none}
+/* chế độ Gọn: chỉ máy cảm ứng có lớp gon ở body */
+body.gon #app{grid-template-columns:64px 1fr;grid-template-rows:48px 1fr 22px}body.gon #top,body.gon #stat{grid-column:1/3}body.gon #tools>*:not(.g),body.gon #nut,body.gon #sPhim,body.gon #sTool,body.gon #sPos,body.gon #sDirty{display:none!important}body.gon:not(.gnode) #noi{display:none!important}body.gon:not(.glenh) #lenhM{display:none!important}body.gon #lenhM{bottom:10px}
+body.gon #top{overflow:hidden;white-space:nowrap}body.gon #top>*{flex:none}body.gon #top .sp{flex:1 0 4px}body.gon #top button,body.gon #top select{min-height:38px;min-width:40px}
+body.gon #tools{padding:4px 3px}body.gon #bUndo,body.gon #bRedo{display:inline-block!important}body.gon #tools .g{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:56px;margin:0 0 3px;padding:0;color:#374151;font-size:10.5px;line-height:1}body.gon #tools .g svg{width:24px;height:24px}body.gon #tools .g.on{color:#1d4ed8}
+body.gon #pan{position:fixed;top:48px;right:0;bottom:0;width:min(340px,88vw);transform:translateX(102%);transition:transform .18s;z-index:10;box-shadow:-4px 0 18px #0003}body.gon #pan.mo{transform:none}body.gon #bPan{display:inline-block}body.gon #pan .bt button,body.gon #pan .r select,body.gon #pan .r input[type=number],body.gon #pan .r input[type=text],body.gon #tabs button{min-height:36px}
+body.gon #gonT{position:absolute;left:8px;right:8px;bottom:8px;margin:auto;width:fit-content;max-width:min(calc(100% - 16px),880px);flex-wrap:wrap;justify-content:center;gap:6px 10px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:7px 9px;box-shadow:0 6px 22px #0004;z-index:6}
+#gonT .gm{padding:3px}#gonT .gm,#gonT .gn{display:flex;gap:6px;align-items:center;max-width:100%;overflow-x:auto;scrollbar-width:none}#gonT button{flex:none;border:0;border-radius:10px;background:#f1f5f9;color:#111827;min-width:42px;height:42px;padding:0 12px;font-size:14px;white-space:nowrap}#gonT button.on{background:#2563eb;color:#fff}#gonT button.nx{background:#dbeafe;color:#1d4ed8;font-weight:600}#gonT button.nx.on{background:#1d4ed8;color:#fff}#gonT button.do{background:#fee2e2;color:#b91c1c}
+#gonT .gm button{width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0002}#gonT .gm button[data-on]{box-shadow:0 0 0 3px #2563eb}#gonT .gm.to button{border-radius:10px;background:#f8fafc}#gonT .gm.to button.on{box-shadow:0 0 0 3px #2563eb}#gonT .gm.to svg{width:30px;height:30px;pointer-events:none}#gonT .gx{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:conic-gradient(#f43f5e,#f59e0b,#84cc16,#06b6d4,#6366f1,#f43f5e)}#gonT .gx input{opacity:0;width:100%;height:100%;padding:0;border:0}#gonT .gs{flex:none;display:flex;align-items:center;gap:4px;background:#f1f5f9;border-radius:10px}#gonT .gs b{font-weight:500;font-size:13px;min-width:52px;text-align:center}#gonT .gs button{font-size:20px;padding:0}#gonT .gt{font-size:13.5px;color:#4b5563;padding:0 6px}
+body.gon #gonM.mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;position:fixed;left:72px;bottom:30px;width:min(560px,calc(100vw - 84px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:10px;box-shadow:0 8px 30px #0005;z-index:12}#gonM button{border:1px solid #e5e7eb;background:#fff;border-radius:10px;min-height:68px;padding:7px 4px;font-size:12px;line-height:1.2;color:#374151;display:flex;flex-direction:column;align-items:center;gap:5px}#gonM button.on{background:#dbeafe;border-color:#2563eb}#gonM svg,#tools .g svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#gonM svg{width:24px;height:24px}
+@media (max-width:599px){body.gon #app{grid-template-columns:1fr;grid-template-rows:48px 54px 1fr 22px}body.gon #top,body.gon #stat,body.gon #tools,body.gon #cv{grid-column:1}body.gon #tools{display:flex;flex-direction:row;border-right:0;border-bottom:1px solid #d1d5db;padding:2px}body.gon #tools .g{flex:1 1 0;min-width:0;height:48px;margin:0;font-size:9.5px;overflow:hidden}body.gon #tools .g svg{width:21px;height:21px}body.gon #top #doc{max-width:96px}body.gon #top{gap:4px;padding:0 5px}body.gon #gonM.mo{left:8px;right:8px;width:auto;bottom:auto;top:106px;max-height:62vh}body.gon #gonT{flex-wrap:wrap}}
+@media (max-height:499px){body.gon #gonT{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:4px 7px}#gonT .gm,#gonT .gn{max-width:none;overflow:visible}body.gon #tools .g{height:calc((100vh - 84px)/9);margin:0}body.gon #tools .g span{display:none}body.gon #tools .g svg{width:20px;height:20px}}
 kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;font-size:11px}
 </style>
 </head>
@@ -234,6 +253,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <button id="bMui" title="Đưa mọi đầu mũi tên về một định dạng; mũi tên đường đôi">➤ Mũi tên</button>
     <button id="bChu" title="Đồng bộ phông, cỡ, màu, kiểu chữ theo vai; chữ bám tuyến, vùng">🔤 Đồng bộ chữ</button>
     <button id="bDep" title="Tự làm đẹp sơ đồ">✨ Làm đẹp</button>
+    <button id="bThuoc" title="Thêm hoa gió, thước tỷ lệ (TL)">📏 Thước</button>
     <button id="bHoSo" title="Cập nhật nền GIS, bộ kiểu JSON, nhiều cảnh, góp ý chủ trì (CANH)">📁 Bộ hồ sơ</button>
     <button id="bFit" title="Ctrl+0">Vừa khung</button>
     <select id="khoG" title="Khổ giấy khi xuất PNG, PDF, SVG"></select>
@@ -241,6 +261,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
     <select id="xuat" title="Xuất hình"><option value="">Xuất…</option><option value="bPlot">Khổ giấy, tỷ lệ in…</option><option value="bPng">Ảnh PNG</option><option value="bPdf">In, PDF</option><option value="bSvg">SVG</option><option value="bDxf">DXF</option><option value="bTai">Tệp .csd (chép sang máy khác)</option><option value="bXemHtml">HTML xem offline</option><option value="bGisUp">Cập nhật nền GIS…</option></select>
     <span style="display:none"><button id="bPng"></button><button id="bPlot"></button><button id="bSvg"></button><button id="bPdf"></button><button id="bDxf"></button><button id="bTai"></button><button id="bXemHtml"></button><button id="bGisUp"></button></span>
     <button id="bCai" style="display:none" class="ch">Cài app</button>
+    <button id="bGon" style="display:none">Gọn</button>
     <button id="bThem" style="display:none" title="Các mục khác">⋯</button>
     <button id="bPan" title="Bảng định dạng">☰<span class="cd"> Định dạng</span></button>
     <input type="file" id="fi" multiple accept=".csd,.json,.geojson,.svg,.dxf,.kml,.png,.jpg,.jpeg,.webp" style="display:none">
@@ -251,6 +272,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
   <div id="stat"><span id="sPhim"></span><span id="sTool"></span><span id="sSel"></span><span id="sPos"></span><span style="flex:1"></span><span id="sErr"></span><span id="sv"></span><span id="sDirty"></span></div>
 </div>
 <div id="topM"></div>
+<div id="toolM"></div>
 <div id="hop"></div>
 <div id="toast"></div>
 <script src="kieu.js"></script>
@@ -260,6 +282,7 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
 <script src="phong-kt.js"></script>
 <script src="kho-kieu.js"></script>
 <script src="tep.js"></script>
+<script src="xuat-dxf.js"></script>
 <script src="vung.js"></script>
 <script src="lop.js"></script>
 <script src="lam-dep.js"></script>
@@ -273,11 +296,18 @@ kbd{background:#f3f4f6;border:1px solid #d1d5db;border-radius:3px;padding:0 4px;
 <script src="kich-thuoc.js"></script>
 <script src="hatch.js"></script>
 <script src="kho-giay.js"></script>
+<script src="thuoc.js"></script>
+<script src="giu-co.js"></script>
+<script src="go-chu.js"></script>
+<script src="tim-chu.js"></script>
+<script src="duong-dan.js"></script>
+<script src="khoi.js"></script>
 <script src="thuoc-tinh.js"></script>
 <script src="chon.js"></script>
 <script src="bat-diem.js"></script>
 <script src="menu.js"></script>
 <script src="dien-thoai.js"></script>
+<script src="gon.js"></script>
 <script src="bo-ho-so.js"></script>
 <script src="app.js"></script>
 </body>
